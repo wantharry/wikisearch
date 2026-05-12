@@ -10,10 +10,10 @@ export function SearchInput({ value, onChange, loading }: SearchInputProps) {
   return (
     <div className="relative w-full">
       {/* Left icon: spinner when loading, search icon otherwise */}
-      <div className="pointer-events-none absolute inset-y-0 left-3 flex items-center">
+      <div className="pointer-events-none absolute inset-y-0 left-4 flex items-center">
         {loading ? (
           <svg
-            className="h-5 w-5 animate-spin text-blue-500"
+            className="h-4 w-4 sm:h-5 sm:w-5 animate-spin text-blue-500"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -23,7 +23,7 @@ export function SearchInput({ value, onChange, loading }: SearchInputProps) {
           </svg>
         ) : (
           <svg
-            className="h-5 w-5 text-slate-400"
+            className="h-4 w-4 sm:h-5 sm:w-5 text-slate-400"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -44,9 +44,10 @@ export function SearchInput({ value, onChange, loading }: SearchInputProps) {
         autoFocus
         autoComplete="off"
         spellCheck={false}
+        autoCapitalize="off"
         aria-label="Search Wikipedia"
         style={{ outline: 'none' }}
-        className="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+        className="w-full pl-11 sm:pl-11 pr-11 py-3 sm:py-2.5 text-base sm:text-sm bg-slate-50 border border-slate-200 rounded-xl sm:rounded-lg text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
       />
 
       {/* Clear button */}
@@ -55,7 +56,7 @@ export function SearchInput({ value, onChange, loading }: SearchInputProps) {
           type="button"
           onClick={() => onChange('')}
           aria-label="Clear search"
-          className="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700 transition-colors"
+          className="absolute inset-y-0 right-4 flex items-center text-slate-400 hover:text-slate-700 transition-colors"
         >
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />

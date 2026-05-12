@@ -17,7 +17,7 @@ function SummaryWidget({ page }: { page: WikiPage }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-start gap-3 p-3 bg-white rounded-lg border border-slate-200 hover:border-blue-300 hover:shadow-sm transition-all text-left w-full group"
+      className="flex items-start gap-3 p-3.5 sm:p-3.5 min-h-[104px] bg-white rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-sm active:scale-[0.995] transition-all text-left w-full group"
       title={page.title}
     >
       {page.thumbnail ? (
@@ -36,14 +36,18 @@ function SummaryWidget({ page }: { page: WikiPage }) {
         </div>
       )}
 
-      <div className="min-w-0">
-        <p className="text-xs font-semibold text-slate-800 group-hover:text-blue-600 transition-colors truncate leading-tight">
+      <div className="min-w-0 flex-1">
+        <p className="text-sm sm:text-xs font-semibold text-slate-800 group-hover:text-blue-600 transition-colors truncate leading-tight">
           {page.title}
         </p>
-        <p className="mt-1 text-xs text-slate-500 line-clamp-3 leading-relaxed">
+        <p className="mt-1 text-sm sm:text-xs text-slate-500 line-clamp-2 sm:line-clamp-3 leading-relaxed">
           {page.extract || 'No summary available.'}
         </p>
       </div>
+
+      <svg className="h-4 w-4 mt-0.5 text-slate-300 group-hover:text-blue-400 transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
     </a>
   );
 }
@@ -65,7 +69,7 @@ function Skeleton() {
 
 function SkeletonSummaryGrid() {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 mb-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 mb-5 sm:mb-6">
       {Array.from({ length: 8 }).map((_, i) => (
         <div key={i} className="flex items-center gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 animate-pulse">
           <div className="w-9 h-9 rounded-md bg-slate-200 flex-shrink-0" />
@@ -106,7 +110,7 @@ export function SearchResults({ results, loading, error, query }: SearchResultsP
 
   if (!query.trim()) {
     return (
-      <div className="mt-24 flex flex-col items-center text-center gap-4">
+      <div className="mt-14 sm:mt-24 flex flex-col items-center text-center gap-4 px-2">
         <div className="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center">
           <svg className="h-8 w-8 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
@@ -124,7 +128,7 @@ export function SearchResults({ results, loading, error, query }: SearchResultsP
 
   if (results.length === 0) {
     return (
-      <div className="mt-24 flex flex-col items-center text-center gap-4">
+      <div className="mt-14 sm:mt-24 flex flex-col items-center text-center gap-4 px-2">
         <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center">
           <svg className="h-8 w-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -145,10 +149,12 @@ export function SearchResults({ results, loading, error, query }: SearchResultsP
   return (
     <div>
       {/* Summary widgets grid */}
-      <p className="mb-2 text-xs font-semibold text-slate-400 uppercase tracking-wide">
-        {results.length} result{results.length !== 1 ? 's' : ''} for "{query}"
-      </p>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 mb-8">
+      <div className="-mx-3 sm:mx-0 mb-2 px-3 sm:px-0 py-2 bg-slate-100/70 border-b border-slate-200/70">
+        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+          {results.length} result{results.length !== 1 ? 's' : ''} for "{query}"
+        </p>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 mb-6 sm:mb-8">
         {results.map((page) => (
           <SummaryWidget key={page.pageid} page={page} />
         ))}

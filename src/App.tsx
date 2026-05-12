@@ -10,34 +10,53 @@ export function App() {
   const { results, loading, error } = useWikipediaSearch(debouncedQuery);
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="sticky top-0 z-10 bg-white border-b border-gray-100 shadow-sm">
-        <div className="max-w-3xl mx-auto px-4 py-4">
-          <div className="flex items-center gap-3 mb-3">
+    <div className="min-h-screen flex flex-col bg-slate-100">
+      {/* Sticky header */}
+      <header className="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div className="max-w-3xl mx-auto px-5 h-16 flex items-center gap-4">
+          {/* Brand */}
+          <div className="flex items-center gap-2 shrink-0">
             <img
               src="https://en.wikipedia.org/static/images/icons/wikipedia.png"
               alt="Wikipedia"
-              className="w-8 h-8"
+              className="w-7 h-7"
             />
-            <h1 className="text-xl font-bold text-gray-900">Wikipedia Search</h1>
+            <span className="text-base font-bold text-slate-800 hidden sm:block tracking-tight">
+              Wiki<span className="text-blue-600">Search</span>
+            </span>
           </div>
-          <SearchInput value={query} onChange={setQuery} loading={loading} />
+
+          {/* Search bar */}
+          <div className="flex-1">
+            <SearchInput value={query} onChange={setQuery} loading={loading} />
+          </div>
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 pb-16">
+      {/* Main content */}
+      <main className="flex-1 max-w-3xl w-full mx-auto px-5 py-6">
         <SearchResults results={results} loading={loading} error={error} query={debouncedQuery} />
       </main>
 
-      <footer className="fixed bottom-0 inset-x-0 bg-white border-t border-gray-100 py-2 text-center text-xs text-gray-400">
-        Powered by the{' '}
+      {/* Footer */}
+      <footer className="bg-white border-t border-slate-200 py-3 text-center text-xs text-slate-400">
+        Content from the{' '}
         <a
           href="https://www.mediawiki.org/wiki/API:Main_page"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-400 hover:underline"
+          className="text-blue-500 hover:underline"
         >
           Wikipedia API
+        </a>
+        {' '}· Licensed under{' '}
+        <a
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-blue-500 hover:underline"
+        >
+          CC BY-SA 4.0
         </a>
       </footer>
     </div>

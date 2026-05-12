@@ -1,6 +1,5 @@
 import React from 'react';
 import type { WikiPage } from '../types/wikipedia';
-import { ResultCard } from './ResultCard';
 
 interface SearchResultsProps {
   results: WikiPage[];
@@ -9,21 +8,16 @@ interface SearchResultsProps {
   query: string;
 }
 
-/** Small compact summary chip shown in the top grid */
+/** Compact summary card as the single result link */
 function SummaryWidget({ page }: { page: WikiPage }) {
   const url = page.content_urls?.desktop.page ?? `https://en.wikipedia.org/wiki/${encodeURIComponent(page.title)}`;
-  const cardId = `card-${page.pageid}`;
-
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const el = document.getElementById(cardId);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
 
   return (
-    <button
-      onClick={handleClick}
-      className="flex items-center gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 hover:border-blue-300 hover:shadow-sm transition-all text-left w-full group"
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-start gap-3 p-3 bg-white rounded-lg border border-slate-200 hover:border-blue-300 hover:shadow-sm transition-all text-left w-full group"
       title={page.title}
     >
       {page.thumbnail ? (
@@ -41,10 +35,16 @@ function SummaryWidget({ page }: { page: WikiPage }) {
           </svg>
         </div>
       )}
-      <span className="text-xs font-medium text-slate-700 group-hover:text-blue-600 transition-colors truncate leading-tight">
-        {page.title}
-      </span>
-    </button>
+
+      <div className="min-w-0">
+        <p className="text-xs font-semibold text-slate-800 group-hover:text-blue-600 transition-colors truncate leading-tight">
+          {page.title}
+        </p>
+        <p className="mt-1 text-xs text-slate-500 line-clamp-3 leading-relaxed">
+          {page.extract || 'No summary available.'}
+        </p>
+      </div>
+    </a>
   );
 }
 
@@ -144,29 +144,13 @@ export function SearchResults({ results, loading, error, query }: SearchResultsP
 
   return (
     <div>
-      {/* ── Summary widgets grid ── */}
+      {/* Summary widgets grid */}
       <p className="mb-2 text-xs font-semibold text-slate-400 uppercase tracking-wide">
         {results.length} result{results.length !== 1 ? 's' : ''} for "{query}"
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 mb-8">
         {results.map((page) => (
           <SummaryWidget key={page.pageid} page={page} />
-        ))}
-      </div>
-
-      {/* ── Divider ── */}
-      <div className="flex items-center gap-3 mb-6">
-        <div className="flex-1 h-px bg-slate-200" />
-        <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Full articles</span>
-        <div className="flex-1 h-px bg-slate-200" />
-      </div>
-
-      {/* ── Full result cards ── */}
-      <div className="flex flex-col gap-3">
-        {results.map((page) => (
-          <div key={page.pageid} id={`card-${page.pageid}`}>
-            <ResultCard page={page} />
-          </div>
         ))}
       </div>
     </div>
